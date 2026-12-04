@@ -50,6 +50,31 @@ A department-scoped Retrieval-Augmented Generation (RAG) assistant built with **
 |                                                    +---------+|  |
 +-------------------------------------------------------------------+
 ```
+
+## Project Structure
+
+```text
+documentation-helper/
+├── docker-compose.yml       # Orchestrates backend, frontend, and Ollama services, ports, and named volumes
+├── .env.example             # Template of required environment variables and configuration keys
+├── README.md                # Project overview, architecture diagram, setup steps, and demo instructions
+├── backend/
+│   ├── Dockerfile           # Builds the FastAPI container image and installs backend dependencies
+│   ├── requirements.txt     # Python packages for FastAPI, SQLAlchemy, ChromaDB, auth, and testing
+│   ├── config.py            # Loads and validates environment settings (JWT secret, DB/Chroma/Ollama URLs)
+│   ├── database.py          # Configures the SQLAlchemy engine, session factory, and database initialization
+│   ├── models.py            # Defines SQLAlchemy ORM tables (such as users, documents, and query_logs)
+│   ├── schemas.py           # Defines Pydantic request/response models and validation rules
+│   ├── auth.py              # Handles password hashing, JWT token creation/verification, and department checks
+│   ├── rag_pipeline.py      # Chunks/indexes documents in ChromaDB, retrieves department context, and calls Ollama
+│   ├── main.py              # FastAPI app entrypoint with health checks, auth, document CRUD, and chat routes
+│   └── tests/
+│       └── test_api.py      # Automated pytest suite verifying auth, department scoping, citations, and abstention
+└── frontend/
+    ├── Dockerfile           # Builds the Streamlit container image and installs frontend dependencies
+    ├── requirements.txt     # Python packages required by the Streamlit UI (such as streamlit and requests)
+    └── app.py               # Streamlit UI for employee sign-in, department document management, and RAG chat
+```
 ## Setup & Run
 
 1. Build and start all services from the project root:
