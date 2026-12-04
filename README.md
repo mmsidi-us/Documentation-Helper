@@ -52,19 +52,15 @@ A department-scoped Retrieval-Augmented Generation (RAG) assistant built with **
 ```
 ## Setup & Run
 
-1. Create `.env` from `.env.example` if needed:
-   ```cmd
-   copy .env.example .env
-   ```
-2. Build and start all services from the project root:
+1. Build and start all services from the project root:
    ```cmd
    docker compose up --build -d
    ```
-3. Pull the `llama3.2:1b` model inside the `ollama` container:
+2. Pull the `llama3.2:1b` model inside the `ollama` container:
    ```cmd
    docker compose exec ollama ollama pull llama3.2:1b
    ```
-4. Verify containers and open the UI:
+3. Verify containers and open the UI:
    ```cmd
    docker compose ps
    ```
